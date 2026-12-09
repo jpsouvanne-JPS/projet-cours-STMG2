@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#0e6b78">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Révisions STMG">
+  <title>Révisions BAC · MSGN Terminale STMG</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    :root {
+      --bg-ivory: #fbf8f1;
+      --bg-card: #ffffff;
+      --bg-soft: #f3eee3;
+      --teal: #0e6b78;
+      --teal-dark: #094c56;
+      --teal-light: #e3f1f3;
+      --orange: #e86f2c;
+      --orange-light: #fdf0e8;
+      --text-main: #1e293b;
+      --text-muted: #526071;
+      --border: #e2dacb;
+      --green: #2f9e44;
+      --green-bg: #ebfbee;
+      --red: #d62828;
+      --red-bg: #fff5f5;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 14px rgba(14, 107, 120, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-ivory);
+      color: var(--text-main);
+      line-height: 1.55;
+      font-size: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      color: #ffffff;
+      padding: 18px 16px 20px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-top {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .badge-niveau {
+      display: inline-block;
+      background-color: var(--orange);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 1.32rem;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .progress-box {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--orange);
+      width: 0%;
+      transition: width 0.35s ease;
+      border-radius: 999px;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 32px;
+    }
+
+    /* Install banner */
+    .install-banner {
+      background-color: var(--orange-light);
+      border: 1.5px solid #f4c4a8;
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+    }
+
+    .install-banner summary {
+      font-weight: 700;
+      color: #9c3d0c;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .install-banner summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .install-banner summary::after {
+      content: "▼";
+      font-size: 0.75rem;
+      color: var(--orange);
+    }
+
+    .install-banner[open] summary::after {
+      content: "▲";
+    }
+
+    .install-steps {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #e6b295;
+      display: grid;
+      gap: 8px;
+      color: var(--text-main);
+    }
+
+    /* Theme & Chapter Cards */
+    .theme-group {
+      margin-bottom: 24px;
+    }
+
+    .theme-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .theme-pill {
+      width: 12px;
+      height: 28px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .theme-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .chapter-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chapter-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .chapter-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .chapter-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--text-main);
+    }
+
+    .status-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-todo {
+      background: var(--bg-soft);
+      color: var(--text-muted);
+    }
+
+    .status-done {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid #b2f2bb;
+    }
+
+    .mini-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+
+    .mini-step {
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .mini-step.done {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    /* Navigation & Action Buttons */
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--teal);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-nav:active {
+      transform: scale(0.99);
+    }
+
+    .btn-nav-back {
+      background-color: var(--bg-card);
+      color: var(--teal);
+      border: 1.5px solid var(--teal);
+      width: auto;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .btn-nav-secondary {
+      background-color: var(--orange);
+      color: #ffffff;
+    }
+
+    /* Chapter Detail Header */
+    .chapter-banner {
+      background: var(--bg-card);
+      border-left: 6px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-banner h2 {
+      font-size: 1.18rem;
+      line-height: 1.3;
+      margin-top: 3px;
+    }
+
+    /* Scrollable Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    /* Content Blocks */
+    .panel {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      font-size: 1.08rem;
+      color: var(--teal-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .intro-box {
+      background: var(--teal-light);
+      border-left: 4px solid var(--teal);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .svg-box {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      margin: 12px 0;
+      text-align: center;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    .key-points {
+      padding-left: 18px;
+      margin: 10px 0;
+    }
+
+    .key-points li {
+      margin-bottom: 7px;
+    }
+
+    .formula-box {
+      background: var(--orange-light);
+      border: 1.5px dashed var(--orange);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      margin: 12px 0;
+      font-weight: 700;
+      color: #7c2d06;
+      font-size: 0.94rem;
+    }
+
+    .remember-box {
+      background: linear-gradient(180deg, #fff9f2 0%, #fdf0e8 100%);
+      border: 2px solid var(--orange);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .remember-box h3 {
+      color: #9c3d0c;
+      margin-bottom: 10px;
+    }
+
+    .remember-box ol {
+      padding-left: 20px;
+    }
+
+    .remember-box li {
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    /* Responsive Tables (360px safe) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 300px;
+    }
+
+    th, td {
+      padding: 8px 9px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      word-break: break-word;
+    }
+
+    th {
+      background-color: var(--teal);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #faf7f0;
+    }
+
+    /* Cas BAC */
+    .doc-card {
+      background: var(--bg-ivory);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .doc-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .bac-q-block {
+      border-top: 1.5px solid var(--border);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .bac-q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .pts-badge {
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .bac-answer {
+      display: none;
+      margin-top: 10px;
+      background: var(--green-bg);
+      border-left: 4px solid var(--green);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+    }
+
+    .bac-answer.visible {
+      display: block;
+    }
+
+    /* Quiz (QCM & Vrai/Faux) */
+    .question-block {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .question-text {
+      font-weight: 700;
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .answer-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-ivory);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      line-height: 1.4;
+    }
+
+    .answer-btn:hover:not(:disabled) {
+      border-color: var(--teal);
+      background: var(--teal-light);
+    }
+
+    .answer-btn:disabled {
+      cursor: default;
+    }
+
+    .answer-btn.is-correct {
+      background-color: #2f9e44 !important;
+      border-color: #2f9e44 !important;
+      color: #ffffff !important;
+    }
+
+    .answer-btn.is-wrong {
+      background-color: #d62828 !important;
+      border-color: #d62828 !important;
+      color: #ffffff !important;
+    }
+
+    .explanation-box {
+      display: none;
+      margin-top: 11px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      font-size: 0.9rem;
+      color: var(--text-main);
+      border-left: 4px solid var(--teal);
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .score-banner {
+      background: var(--teal-light);
+      border: 2px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .score-number {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+
+    /* Flashcards */
+    .flashcard-counter {
+      text-align: center;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+
+    .flashcard-scene {
+      perspective: 1000px;
+      margin-bottom: 14px;
+    }
+
+    .flashcard-box {
+      background: var(--bg-card);
+      border: 2px solid var(--teal);
+      border-radius: var(--radius);
+      min-height: 210px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      user-select: none;
+    }
+
+    .flashcard-box.is-flipped {
+      background: var(--teal-light);
+      border-color: var(--orange);
+    }
+
+    .flashcard-side-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 800;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    .flashcard-content {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .flashcard-box.is-flipped .flashcard-content {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .flashcard-hint {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .flashcard-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--bg-soft);
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <span class="badge-niveau" id="app-level"></span>
+      <h1 id="app-subject"></h1>
+      <div class="progress-box">
+        <div class="progress-label">
+          <span>Progression globale</span>
+          <span id="global-progress-text">0 / 1 chapitre validé</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="global-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-root"></main>
+
+  <footer id="app-footer"></footer>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION & DONNÉES PÉDAGOGIQUES (100% REFORMULÉES ET ORIGINALES)
+    // =========================================================================
+    const APP_CONFIG = {
+      subject: "Management, sciences de gestion et numérique",
+      level: "Terminale STMG",
+      school: "Lycée Jean Moulin",
+      city: "Lyon",
+      themes: [
+        {
+          id: "theme-1",
+          title: "Thème 1 · Les organisations et l'activité de production de biens et de services",
+          color: "#0e6b78"
+        }
+      ],
+      chapters: [
+        {
+          id: "chap-7",
+          themeId: "theme-1",
+          number: "Chapitre 7",
+          questionProgramme: "1.4 Les transformations numériques, une chance pour la production ?",
+          title: "Quel est le rôle des technologies numériques dans la production ?",
+          cours: {
+            intro: "Face aux attentes de consommateurs connectés exigeant rapidité et produits sur mesure, les organisations modernisent leur appareil productif. La transformation numérique des processus de production repose sur la dématérialisation des échanges, l'automatisation des tâches et l'exploitation des données via les objets connectés et l'intelligence artificielle.",
+            sections: [
+              {
+                title: "1. Planifier et piloter la production par la transformation digitale",
+                text: "La digitalisation du système de production consiste à remplacer les supports physiques (papier, bons manuscrits) par des fichiers numériques (dématérialisation) et à confier l'enchaînement des opérations à des logiciels (automatisation des flux de travaux ou workflow). Au cœur de l'usine connectée (industrie 4.0), le progiciel de gestion intégré (PGI) relie le système de gestion (achats, stocks, comptabilité) à l'atelier de fabrication. Le recours à l'informatique en nuage (cloud computing) rend les données accessibles à distance en temps réel et harmonise les échanges avec les fournisseurs.",
+                bullets: [
+                  "Dématérialisation : passage du support papier au support numérique pour accélérer la circulation de l'information.",
+                  "Automatisation des flux de travaux (workflow) : exécution automatique d'une suite de tâches prédéfinies avec une intervention humaine réduite.",
+                  "Rôle pivot du PGI : centralisation des données internes et coordination des approvisionnements avec les partenaires externes.",
+                  "Apport du cloud computing : accès continu aux données sur tout terminal connecté et compatibilité entre systèmes d'information distincts."
+                ],
+                formula: "Gains de la digitalisation = Productivité accrue + Réactivité temps réel − Risque d'erreurs humaines",
+                table: {
+                  headers: ["Modalité traditionnelle", "Production digitalisée (Usine 4.0)"],
+                  rows: [
+                    ["Commandes fournisseurs par téléphone ou courriel manuel", "Flux automatisés (workflow) déclenchés selon le niveau des stocks"],
+                    ["Bons de fabrication papier circulant dans l'atelier", "Documents dématérialisés partagés instantanément via le PGI"],
+                    ["Logiciels cloisonnés par service ou par partenaire", "Données hébergées dans le cloud, accessibles partout en temps réel"]
+                  ]
+                },
+                svgCaption: "Schéma 1 : Interfaçage entre le PGI, le cloud et le système de production.",
+                svg: `<svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma des flux entre fournisseurs, cloud, PGI et atelier">
+                  <rect x="6" y="8" width="348" height="139" rx="12" fill="#ffffff" stroke="#e2dacb" stroke-width="1.5"/>
+                  <rect x="18" y="52" width="84" height="52" rx="8" fill="#fdf0e8" stroke="#e86f2c" stroke-width="1.5"/>
+                  <text x="60" y="75" font-size="10" font-weight="bold" text-anchor="middle" fill="#7c2d06">Fournisseurs</text>
+                  <text x="60" y="90" font-size="8.5" text-anchor="middle" fill="#526071">Stocks &amp; délais</text>
+
+                  <path d="M104 78 L134 78" stroke="#0e6b78" stroke-width="2" marker-end="url(#arrow1)"/>
+                  <path d="M134 72 L104 72" stroke="#e86f2c" stroke-width="2"/>
+
+                  <rect x="136" y="22" width="88" height="40" rx="8" fill="#e3f1f3" stroke="#0e6b78" stroke-width="1.5"/>
+                  <text x="180" y="40" font-size="10" font-weight="bold" text-anchor="middle" fill="#094c56">Cloud</text>
+                  <text x="180" y="53" font-size="8.5" text-anchor="middle" fill="#0e6b78">Accès distant</text>
+
+                  <path d="M180 63 L180 86" stroke="#0e6b78" stroke-width="2"/>
+
+                  <rect x="136" y="88" width="88" height="44" rx="8" fill="#0e6b78"/>
+                  <text x="180" y="108" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">PGI Central</text>
+                  <text x="180" y="122" font-size="8.5" text-anchor="middle" fill="#e3f1f3">Gestion &amp; Flux</text>
+
+                  <path d="M226 110 L256 110" stroke="#0e6b78" stroke-width="2"/>
+
+                  <rect x="258" y="52" width="84" height="78" rx="8" fill="#ebfbee" stroke="#2f9e44" stroke-width="1.5"/>
+                  <text x="300" y="76" font-size="10" font-weight="bold" text-anchor="middle" fill="#1b5e20">Atelier 4.0</text>
+                  <text x="300" y="92" font-size="8.5" text-anchor="middle" fill="#2f9e44">Workflow</text>
+                  <text x="300" y="106" font-size="8.5" text-anchor="middle" fill="#2f9e44">automatisé</text>
+                </svg>`
+              },
+              {
+                title: "2. Optimiser et personnaliser l'offre grâce aux objets connectés, à l'IA et aux données ouvertes",
+                text: "En amont dans les ateliers, les objets connectés (capteurs, caméras intelligentes) mesurent en continu l'état des équipements. Traitée par des algorithmes d'intelligence artificielle (apprentissage automatique), cette masse de données permet d'anticiper les pannes avant l'arrêt des lignes (maintenance prédictive) et de contrôler la qualité. En aval, les produits connectés vendus aux clients remontent des données d'usage qui servent à adapter l'offre, concevoir des biens personnalisés et repérer les tendances du marché. Enfin, l'exploitation de données ouvertes (open data) mises à disposition par les acteurs publics favorise la création de nouveaux services.",
+                bullets: [
+                  "Objet connecté (IoT) : équipement muni de capteurs capable de collecter des données et de recevoir des instructions via un réseau.",
+                  "Intelligence artificielle (IA) : ensemble d'algorithmes capables d'apprendre à partir de données pour simuler un raisonnement, prévoir une panne ou personnaliser un produit.",
+                  "Transformation d'amont en aval : optimisation des machines et des stocks en amont ; personnalisation et innovation en aval.",
+                  "Données ouvertes (open data) : données numériques libres d'accès et réutilisables permettant d'enrichir des services."
+                ],
+                table: {
+                  headers: ["Étape du cycle", "Technologie mobilisée", "Effet concret sur la production"],
+                  rows: [
+                    ["Amont (Maintenance)", "Capteurs IoT + IA prédictive", "Détection précoce de l'usure et réduction des arrêts machine"],
+                    ["Fabrication (Qualité)", "Caméras connectées + Algorithmes", "Repérage immédiat des défauts et ajustement des cadences"],
+                    ["Aval (Relation client)", "Produits connectés + Open data", "Offre sur mesure, conseils personnalisés et nouveaux services"]
+                  ]
+                },
+                svgCaption: "Schéma 2 : Boucle d'amélioration continue d'amont en aval.",
+                svg: `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Boucle d'amont en aval : capteurs, IA, production, clients connectés">
+                  <rect x="6" y="8" width="348" height="134" rx="12" fill="#ffffff" stroke="#e2dacb" stroke-width="1.5"/>
+                  <rect x="18" y="24" width="96" height="44" rx="8" fill="#e3f1f3" stroke="#0e6b78" stroke-width="1.5"/>
+                  <text x="66" y="43" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#094c56">1. Capteurs IoT</text>
+                  <text x="66" y="57" font-size="8" text-anchor="middle" fill="#0e6b78">Données machines</text>
+
+                  <path d="M116 46 L134 46" stroke="#0e6b78" stroke-width="2"/>
+
+                  <rect x="136" y="24" width="92" height="44" rx="8" fill="#fdf0e8" stroke="#e86f2c" stroke-width="1.5"/>
+                  <text x="182" y="43" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#7c2d06">2. Algorithmes IA</text>
+                  <text x="182" y="57" font-size="8" text-anchor="middle" fill="#e86f2c">Prévision &amp; Tri</text>
+
+                  <path d="M230 46 L248 46" stroke="#e86f2c" stroke-width="2"/>
+
+                  <rect x="250" y="24" width="92" height="44" rx="8" fill="#ebfbee" stroke="#2f9e44" stroke-width="1.5"/>
+                  <text x="296" y="43" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1b5e20">3. Offre adaptée</text>
+                  <text x="296" y="57" font-size="8" text-anchor="middle" fill="#2f9e44">Sur mesure</text>
+
+                  <path d="M296 70 L296 92 L240 92" stroke="#2f9e44" stroke-width="1.8" fill="none"/>
+
+                  <rect x="118" y="84" width="124" height="44" rx="8" fill="#0e6b78"/>
+                  <text x="180" y="103" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#ffffff">4. Usages clients &amp; Open Data</text>
+                  <text x="180" y="117" font-size="8" text-anchor="middle" fill="#e3f1f3">Retour d'information continu</text>
+
+                  <path d="M116 106 L66 106 L66 70" stroke="#0e6b78" stroke-width="1.8" fill="none"/>
+                </svg>`
+              }
+            ],
+            remember: [
+              "La dématérialisation remplace les documents matériels par des fichiers numériques, tandis que l'automatisation des flux de travaux (workflow) enchaîne les tâches avec un minimum d'intervention humaine.",
+              "Le progiciel de gestion intégré (PGI) assure le lien entre la gestion administrative/logistique et le pilotage de la production.",
+              "Le cloud computing facilite la collaboration avec l'écosystème en rendant les données accessibles à distance et compatibles entre différents systèmes d'information.",
+              "Les objets connectés (IoT) collectent des données en temps réel sur les équipements (amont) comme sur les usages des clients (aval).",
+              "L'intelligence artificielle exploite ces données grâce à des algorithmes pour anticiper les pannes, optimiser les quantités produites et personnaliser les biens et services."
+            ]
+          },
+          casBac: {
+            organisation: "Société VéloCité Fab (PME industrielle de 110 salariés assemblant des vélos électriques urbains à Nantes)",
+            contexte: "Pour faire face à la hausse de la demande et réduire ses délais de livraison, VéloCité Fab a déployé un nouveau PGI connecté au cloud, équipé ses lignes d'assemblage de capteurs IoT pilotés par une intelligence artificielle et intégré les données open data des pistes cyclables de la métropole.",
+            svgCaption: "Graphique : Évolution des indicateurs opérationnels avant et après digitalisation.",
+            svg: `<svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graphique comparatif des délais et arrêts machines chez VéloCité Fab">
+              <rect x="6" y="8" width="348" height="139" rx="12" fill="#ffffff" stroke="#e2dacb" stroke-width="1.5"/>
+              <text x="180" y="26" font-size="10" font-weight="bold" text-anchor="middle" fill="#094c56">Impact de l'usine connectée (VéloCité Fab)</text>
+              
+              <rect x="24" y="36" width="12" height="12" rx="2" fill="#94a3b8"/>
+              <text x="42" y="46" font-size="8.5" fill="#526071">Avant (N-1)</text>
+              <rect x="120" y="36" width="12" height="12" rx="2" fill="#0e6b78"/>
+              <text x="138" y="46" font-size="8.5" fill="#094c56">Après (N)</text>
+
+              <text x="24" y="72" font-size="9" font-weight="bold" fill="#1e293b">Délai commande-livraison (jours)</text>
+              <rect x="24" y="78" width="180" height="11" rx="4" fill="#94a3b8"/>
+              <text x="210" y="87" font-size="8.5" font-weight="bold" fill="#526071">18 j</text>
+              <rect x="24" y="92" width="60" height="11" rx="4" fill="#0e6b78"/>
+              <text x="90" y="101" font-size="8.5" font-weight="bold" fill="#0e6b78">6 j (-66,7 %)</text>
+
+              <text x="24" y="118" font-size="9" font-weight="bold" fill="#1e293b">Arrêts imprévus (heures/mois)</text>
+              <rect x="24" y="124" width="150" height="10" rx="4" fill="#94a3b8"/>
+              <text x="180" y="133" font-size="8.5" font-weight="bold" fill="#526071">30 h</text>
+              <rect x="24" y="136" width="45" height="10" rx="4" fill="#e86f2c"/>
+              <text x="75" y="144" font-size="8.5" font-weight="bold" fill="#e86f2c">9 h (-70 %)</text>
+            </svg>`,
+            documents: [
+              {
+                title: "Document 1 · Modernisation des flux et personnalisation chez VéloCité Fab",
+                content: "Auparavant, les bons de commande des batteries et cadres étaient saisis manuellement puis envoyés par courriel aux fournisseurs, entraînant des oublis et des ruptures de stock. Désormais, dès qu'un client configure son vélo en ligne (couleur du cadre, capacité de la batterie, porte-bagages), le PGI génère automatiquement un ordre de fabrication dématérialisé et déclenche via le cloud les demandes de réapprovisionnement auprès des sous-traitants. Par ailleurs, les vélos vendus intègrent un module connecté qui transmet des données d'utilisation anonymisées et croise les données ouvertes (open data) du trafic cyclable local pour recommander des réglages d'assistance électrique adaptés."
+              },
+              {
+                title: "Document 2 · Indicateurs de performance industrielle avant et après le projet numérique",
+                table: {
+                  headers: ["Indicateurs mensuels", "Situation N-1 (avant projet)", "Situation N (après projet)", "Évolution"],
+                  rows: [
+                    ["Nombre de vélos assemblés", "400 vélos", "520 vélos", "+30 %"],
+                    ["Effectif de production", "80 opérateurs", "80 opérateurs", "0 %"],
+                    ["Productivité par opérateur", "5 vélos / opérateur", "6,5 vélos / opérateur", "+30 %"],
+                    ["Délai moyen de livraison", "18 jours", "6 jours", "-12 jours"],
+                    ["Heures d'arrêt machine imprévues", "30 heures", "9 heures", "-70 %"],
+                    ["Coût moyen d'une heure d'arrêt", "450 €", "450 €", "Stable"]
+                  ]
+                }
+              }
+            ],
+            questions: [
+              {
+                prompt: "1. Montrer comment la dématérialisation et l'automatisation des flux ont amélioré la coordination avec les fournisseurs de VéloCité Fab.",
+                points: "3 points",
+                correction: "La dématérialisation a supprimé les bons papier et les saisies manuelles. Grâce au PGI relié au cloud, le workflow d'approvisionnement est automatisé : dès la commande client validée, les besoins en composants sont transmis en temps réel aux fournisseurs. Cela élimine les erreurs de ressaisie, évite les ruptures de stock et divise par trois le délai de livraison (passant de 18 à 6 jours)."
+              },
+              {
+                prompt: "2. À l'aide du document 2, calculer l'économie mensuelle réalisée grâce à la baisse des arrêts machine et expliquer quelle technologie permet ce résultat.",
+                points: "4 points",
+                correction: "Calcul : Les heures d'arrêt imprévues passent de 30 h à 9 h par mois, soit une baisse de 21 heures (30 − 9 = 21 h). Au coût de 450 € par heure d'arrêt, l'économie mensuelle s'élève à : 21 × 450 = 9 450 € par mois (soit 113 400 € par an). Explication : Ce gain résulte de l'installation de capteurs connectés (IoT) sur les machines dont les données sont analysées par des algorithmes d'intelligence artificielle pour anticiper les pannes (maintenance prédictive)."
+              },
+              {
+                prompt: "3. Expliquer comment les données collectées en aval et les données ouvertes (open data) permettent à VéloCité Fab de personnaliser son offre.",
+                points: "3 points",
+                correction: "En aval, le module connecté des vélos recueille les habitudes réelles de trajet des cyclistes. En croisant ces données avec l'open data de la métropole (état et fréquentation des pistes cyclables), des algorithmes adaptent automatiquement l'assistance électrique et permettent à l'entreprise de concevoir des configurations de vélos sur mesure répondant aux besoins précis des usagers urbains."
+              }
+            ]
+          },
+          qcm: [
+            {
+              question: "1. En quoi consiste précisément la dématérialisation dans un système de production ?",
+              options: [
+                "À remplacer les supports physiques d'information par des fichiers numériques",
+                "À supprimer l'ensemble des salariés travaillant dans les ateliers",
+                "À délocaliser la fabrication des produits vers un pays étranger",
+                "À augmenter le stock de matières premières par sécurité"
+              ],
+              correctIndex: 0,
+              explanation: "La dématérialisation substitue des supports immatériels (numériques) aux supports matériels (papier), accélérant ainsi le partage d'informations."
+            },
+            {
+              question: "2. Quel rôle joue le progiciel de gestion intégré (PGI) dans l'usine connectée ?",
+              options: [
+                "Il remplace la connexion Internet des machines de l'atelier",
+                "Il assure l'interface entre le système de gestion et le système de production",
+                "Il sert uniquement à concevoir des publicités sur les réseaux sociaux",
+                "Il empêche les fournisseurs d'accéder aux prévisions de commande"
+              ],
+              correctIndex: 1,
+              explanation: "Le PGI centralise les données de gestion (achats, stocks, comptabilité) et pilote en lien direct la planification de la production."
+            },
+            {
+              question: "3. Comment l'informatique en nuage (cloud computing) facilite-t-elle les échanges avec les fournisseurs ?",
+              options: [
+                "En imposant l'envoi de courriers recommandés pour chaque livraison",
+                "En bloquant l'accès aux données en dehors des horaires de bureau",
+                "En rendant compatibles des systèmes d'information différents et accessibles à distance",
+                "En supprimant le besoin de sécuriser les données de l'entreprise"
+              ],
+              correctIndex: 2,
+              explanation: "Le cloud permet à des partenaires dotés de logiciels différents de partager des données en temps réel via Internet, quel que soit le terminal utilisé."
+            },
+            {
+              question: "4. Quelle technologie permet d'anticiper une panne de machine avant qu'elle ne survienne ?",
+              options: [
+                "L'impression papier des notices techniques d'utilisation",
+                "La saisie manuelle des horaires de travail sur tableur",
+                "La mise en ligne des tarifs publics sur le site vitrine",
+                "L'analyse par intelligence artificielle des données issues de capteurs connectés"
+              ],
+              correctIndex: 3,
+              explanation: "Les capteurs IoT relèvent l'état des équipements en continu et les algorithmes d'IA détectent les signaux faibles d'usure pour déclencher une maintenance préventive."
+            },
+            {
+              question: "5. Que désigne la notion de flux de travaux (workflow) automatisé ?",
+              options: [
+                "L'enchaînement automatique de tâches prédéfinies dans un processus",
+                "Le déplacement physique des camions entre deux entrepôts",
+                "Le recrutement d'intérimaires lors des pics d'activité saisonniers",
+                "La vente directe de produits d'occasion entre particuliers"
+              ],
+              correctIndex: 0,
+              explanation: "Un workflow automatisé orchestre la succession des opérations et des validations numériques avec une intervention humaine réduite."
+            },
+            {
+              question: "6. Comment les données ouvertes (open data) contribuent-elles à la production de services ?",
+              options: [
+                "Elles obligent les entreprises à divulguer leurs secrets de fabrication",
+                "Elles offrent un accès libre à des données publiques réutilisables pour créer de nouveaux services",
+                "Elles remplacent les capteurs physiques installés sur les chaînes d'assemblage",
+                "Elles limitent la personnalisation des produits proposés aux clients"
+              ],
+              correctIndex: 1,
+              explanation: "Les données ouvertes publiées par les administrations ou entreprises publiques peuvent être librement intégrées par des organisations pour concevoir des services innovants."
+            }
+          ],
+          vraiFaux: [
+            {
+              statement: "1. La dématérialisation consiste à remplacer des travailleurs humains par des robots industriels.",
+              isTrue: false,
+              explanation: "Faux. La dématérialisation consiste à remplacer des supports d'information matériels (comme le papier) par des supports numériques."
+            },
+            {
+              statement: "2. Un objet connecté (IoT) est capable de recueillir des données via des capteurs et de recevoir des instructions à distance.",
+              isTrue: true,
+              explanation: "Vrai. Connecté à un réseau, l'objet transmet des mesures en temps réel et peut être paramétré ou mis à jour à distance."
+            },
+            {
+              statement: "3. L'intelligence artificielle s'appuie sur des algorithmes capables d'apprendre à partir des données pour résoudre des problèmes ou prévoir des comportements.",
+              isTrue: true,
+              explanation: "Vrai. Grâce à l'apprentissage automatique, les algorithmes améliorent leurs performances pour anticiper les pannes ou personnaliser l'offre."
+            },
+            {
+              statement: "4. Les transformations numériques agissent uniquement en amont dans l'usine et n'ont aucun impact sur la relation avec le client final.",
+              isTrue: false,
+              explanation: "Faux. Elles transforment aussi l'aval en permettant de recueillir des données d'usage auprès des clients, de personnaliser les produits et d'anticiper les tendances."
+            },
+            {
+              statement: "5. L'automatisation d'un processus permet de réduire le risque d'erreurs humaines et d'accroître la réactivité de l'organisation.",
+              isTrue: true,
+              explanation: "Vrai. En supprimant les ressaisies manuelles et en accélérant la circulation des informations, l'organisation gagne en fiabilité et en rapidité."
+            }
+          ],
+          flashcards: [
+            {
+              term: "Dématérialisation",
+              definition: "Remplacement des supports d'information matériels (papier, bons physiques) par des supports et fichiers numériques."
+            },
+            {
+              term: "Flux de travaux (Workflow)",
+              definition: "Ensemble des tâches ordonnées et des échanges d'informations nécessaires à la réalisation d'un processus, pouvant être automatisés."
+            },
+            {
+              term: "Progiciel de gestion intégré (PGI)",
+              definition: "Logiciel modulaire qui centralise les données de gestion de l'organisation et assure l'interface avec le système de production."
+            },
+            {
+              term: "Informatique en nuage (Cloud computing)",
+              definition: "Stockage et exploitation de données ou de logiciels sur des serveurs distants accessibles via Internet en temps réel."
+            },
+            {
+              term: "Objet connecté (IoT)",
+              definition: "Objet équipé de capteurs capable de collecter des données, de les transmettre via un réseau et de recevoir des instructions."
+            },
+            {
+              term: "Données ouvertes (Open data)",
+              definition: "Données numériques produites notamment par des administrations ou entreprises publiques, librement accessibles et réutilisables."
+            }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. GESTION DE LA PROGRESSION (localStorage uniquement)
+    // =========================================================================
+    const STORAGE_KEY = "revisions_stmg_progress_v1";
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveProgress(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        // Mode navigation privée restrictif ignoré silencieusement
+      }
+    }
+
+    function getChapterProgress(chapId) {
+      const all = loadProgress();
+      if (!all[chapId]) {
+        all[chapId] = { qcm: false, vf: false, flashcards: false };
+      }
+      return all[chapId];
+    }
+
+    function markActivityDone(chapId, activityKey) {
+      const all = loadProgress();
+      if (!all[chapId]) {
+        all[chapId] = { qcm: false, vf: false, flashcards: false };
+      }
+      all[chapId][activityKey] = true;
+      saveProgress(all);
+      updateGlobalHeader();
+    }
+
+    function isChapterValidated(chapId) {
+      const p = getChapterProgress(chapId);
+      return Boolean(p.qcm && p.vf && p.flashcards);
+    }
+
+    function updateGlobalHeader() {
+      document.getElementById("app-level").textContent = APP_CONFIG.level;
+      document.getElementById("app-subject").textContent = APP_CONFIG.subject;
+      document.getElementById("app-footer").textContent =
+        `Révisions BAC · ${APP_CONFIG.school} · ${APP_CONFIG.city}`;
+
+      const total = APP_CONFIG.chapters.length;
+      const done = APP_CONFIG.chapters.filter((c) => isChapterValidated(c.id)).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById("global-progress-text").textContent =
+        `${done} / ${total} chapitre${total > 1 ? "s" : ""} validé${done > 1 ? "s" : ""}`;
+      document.getElementById("global-progress-fill").style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 3. MOTEUR D'INTERFACE (GÉNÉRIQUE POUR TOUS LES CHAPITRES)
+    // =========================================================================
+    const rootEl = document.getElementById("app-root");
+    let currentState = {
+      view: "home",
+      chapterId: null,
+      tab: "cours",
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      flashcardSeen: new Set()
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderTable(tableData) {
+      if (!tableData) return "";
+      const ths = tableData.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("");
+      const trs = tableData.rows
+        .map(
+          (row) =>
+            `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`
+        )
+        .join("");
+      return `<div class="table-wrap"><table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+    }
+
+    function renderHome() {
+      currentState.view = "home";
+      currentState.chapterId = null;
+
+      let html = `
+        <details class="install-banner">
+          <summary>Installer l'application sur téléphone (hors connexion)</summary>
+          <div class="install-steps">
+            <div><strong>Sur Android (Chrome) :</strong> appuyez sur le menu <strong>⋮</strong> en haut à droite, puis choisissez <strong>« Ajouter à l'écran d'accueil »</strong> ou <strong>« Installer l'application »</strong>.</div>
+            <div><strong>Sur iPhone (Safari) :</strong> appuyez sur l'icône <strong>Partager</strong> (carré avec une flèche vers le haut) en bas de l'écran, puis sélectionnez <strong>« Sur l'écran d'accueil »</strong>.</div>
+          </div>
+        </details>
+      `;
+
+      APP_CONFIG.themes.forEach((theme) => {
+        const themeChapters = APP_CONFIG.chapters.filter((c) => c.themeId === theme.id);
+        if (themeChapters.length === 0) return;
+
+        html += `
+          <section class="theme-group">
+            <div class="theme-header">
+              <span class="theme-pill" style="background-color: ${theme.color};"></span>
+              <h2 class="theme-title">${escapeHtml(theme.title)}</h2>
+            </div>
+            <div class="chapter-grid">
+        `;
+
+        themeChapters.forEach((chap) => {
+          const prog = getChapterProgress(chap.id);
+          const validated = isChapterValidated(chap.id);
+
+          html += `
+            <article class="chapter-card" style="border-top: 4px solid ${theme.color};">
+              <div class="chapter-card-top">
+                <div>
+                  <div class="chapter-num" style="color: ${theme.color};">${escapeHtml(chap.number)} · ${escapeHtml(chap.questionProgramme)}</div>
+                  <h3 class="chapter-title">${escapeHtml(chap.title)}</h3>
+                </div>
+                <span class="status-badge ${validated ? "status-done" : "status-todo"}">
+                  ${validated ? "✓ Validé" : "À réviser"}
+                </span>
+              </div>
+              <div class="mini-steps">
+                <span class="mini-step ${prog.qcm ? "done" : ""}">${prog.qcm ? "✓" : "•"} QCM</span>
+                <span class="mini-step ${prog.vf ? "done" : ""}">${prog.vf ? "✓" : "•"} Vrai / Faux</span>
+                <span class="mini-step ${prog.flashcards ? "done" : ""}">${prog.flashcards ? "✓" : "•"} Flashcards</span>
+              </div>
+              <button type="button" class="btn-nav" data-open-chapter="${chap.id}">
+                Ouvrir le chapitre
+              </button>
+            </article>
+          `;
+        });
+
+        html += `</div></section>`;
+      });
+
+      rootEl.innerHTML = html;
+
+      rootEl.querySelectorAll("[data-open-chapter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openChapter(btn.getAttribute("data-open-chapter"), "cours");
+        });
+      });
+    }
+
+    function openChapter(chapterId, tab = "cours") {
+      currentState.view = "chapter";
+      currentState.chapterId = chapterId;
+      currentState.tab = tab;
+      currentState.flashcardIndex = 0;
+      currentState.flashcardFlipped = false;
+      currentState.flashcardSeen = new Set([0]);
+      renderChapterView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderChapterView() {
+      const chap = APP_CONFIG.chapters.find((c) => c.id === currentState.chapterId);
+      if (!chap) return renderHome();
+      const theme = APP_CONFIG.themes.find((t) => t.id === chap.themeId) || { color: "#0e6b78" };
+
+      const tabs = [
+        { id: "cours", label: "1. Cours" },
+        { id: "cas", label: "2. Cas BAC" },
+        { id: "qcm", label: "3. QCM" },
+        { id: "vf", label: "4. Vrai / Faux" },
+        { id: "flashcards", label: "5. Flashcards" }
+      ];
+
+      let html = `
+        <button type="button" class="btn-nav btn-nav-back" id="btn-back-home">← Retour aux chapitres</button>
+        <div class="chapter-banner" style="border-left-color: ${theme.color};">
+          <div class="chapter-num" style="color: ${theme.color};">${escapeHtml(chap.number)} · ${escapeHtml(chap.questionProgramme)}</div>
+          <h2>${escapeHtml(chap.title)}</h2>
+        </div>
+        <div class="tabs-bar" role="tablist">
+          ${tabs
+            .map(
+              (t) => `
+            <button type="button" role="tab" aria-selected="${currentState.tab === t.id}"
+              class="tab-btn ${currentState.tab === t.id ? "active" : ""}"
+              data-tab="${t.id}">
+              ${t.label}
+            </button>`
+            )
+            .join("")}
+        </div>
+        <div id="tab-content"></div>
+      `;
+
+      rootEl.innerHTML = html;
+
+      document.getElementById("btn-back-home").addEventListener("click", renderHome);
+      rootEl.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentState.tab = btn.getAttribute("data-tab");
+          renderChapterView();
+        });
+      });
+
+      const tabContainer = document.getElementById("tab-content");
+      if (currentState.tab === "cours") renderTabCours(chap, tabContainer);
+      else if (currentState.tab === "cas") renderTabCasBac(chap, tabContainer);
+      else if (currentState.tab === "qcm") renderTabQcm(chap, tabContainer);
+      else if (currentState.tab === "vf") renderTabVf(chap, tabContainer);
+      else if (currentState.tab === "flashcards") renderTabFlashcards(chap, tabContainer);
+    }
+
+    function renderTabCours(chap, container) {
+      let html = `<div class="intro-box">${escapeHtml(chap.cours.intro)}</div>`;
+
+      chap.cours.sections.forEach((sec) => {
+        html += `
+          <section class="panel">
+            <h3>${escapeHtml(sec.title)}</h3>
+            <p>${escapeHtml(sec.text)}</p>
+            ${
+              sec.svg
+                ? `<div class="svg-box">${sec.svg}<div class="svg-caption">${escapeHtml(sec.svgCaption || "")}</div></div>`
+                : ""
+            }
+            ${
+              sec.bullets
+                ? `<ul class="key-points">${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
+                : ""
+            }
+            ${sec.formula ? `<div class="formula-box">${escapeHtml(sec.formula)}</div>` : ""}
+            ${renderTable(sec.table)}
+          </section>
+        `;
+      });
+
+      html += `
+        <section class="remember-box">
+          <h3>À retenir (5 points essentiels)</h3>
+          <ol>
+            ${chap.cours.remember.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+          </ol>
+        </section>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function renderTabCasBac(chap, container) {
+      const cas = chap.casBac;
+      let html = `
+        <section class="panel">
+          <h3>Organisation : ${escapeHtml(cas.organisation)}</h3>
+          <p>${escapeHtml(cas.contexte)}</p>
+          ${
+            cas.svg
+              ? `<div class="svg-box">${cas.svg}<div class="svg-caption">${escapeHtml(cas.svgCaption || "")}</div></div>`
+              : ""
+          }
+        </section>
+      `;
+
+      cas.documents.forEach((doc) => {
+        html += `
+          <div class="doc-card">
+            <div class="doc-title">${escapeHtml(doc.title)}</div>
+            ${doc.content ? `<p>${escapeHtml(doc.content)}</p>` : ""}
+            ${renderTable(doc.table)}
+          </div>
+        `;
+      });
+
+      html += `<section class="panel"><h3>Questions d'entraînement type BAC</h3>`;
+      cas.questions.forEach((q, idx) => {
+        html += `
+          <div class="bac-q-block">
+            <div class="bac-q-header">
+              <span>${escapeHtml(q.prompt)}</span>
+              <span class="pts-badge">${escapeHtml(q.points)}</span>
+            </div>
+            <button type="button" class="btn-nav btn-nav-secondary" data-toggle-bac="${idx}">
+              Afficher la correction rédigée
+            </button>
+            <div class="bac-answer" id="bac-ans-${idx}">
+              <strong>Corrigé type :</strong> ${escapeHtml(q.correction)}
+            </div>
+          </div>
+        `;
+      });
+      html += `</section>`;
+
+      container.innerHTML = html;
+
+      container.querySelectorAll("[data-toggle-bac]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = btn.getAttribute("data-toggle-bac");
+          const ansEl = container.querySelector(`#bac-ans-${idx}`);
+          const isShown = ansEl.classList.toggle("visible");
+          btn.textContent = isShown ? "Masquer la correction" : "Afficher la correction rédigée";
+        });
+      });
+    }
+
+    function renderTabQcm(chap, container) {
+      let answeredCount = 0;
+      let score = 0;
+      const total = chap.qcm.length;
+
+      let html = "";
+      chap.qcm.forEach((item, qIdx) => {
+        html += `
+          <div class="question-block" data-q-index="${qIdx}">
+            <div class="question-text">${escapeHtml(item.question)}</div>
+            <div class="options-list">
+              ${item.options
+                .map(
+                  (opt, optIdx) => `
+                <button type="button" class="answer-btn" data-opt-index="${optIdx}">
+                  ${escapeHtml(opt)}
+                </button>`
+                )
+                .join("")}
+            </div>
+            <div class="explanation-box">${escapeHtml(item.explanation)}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="score-banner" id="qcm-score-box">
+          <div class="score-number" id="qcm-score-val">Score : 0 / ${total}</div>
+          <div id="qcm-score-msg">Répondez aux ${total} questions pour valider le QCM.</div>
+          <button type="button" class="btn-nav btn-nav-back" id="qcm-reset-btn" style="margin-top: 12px; margin-bottom: 0;">Recommencer le QCM</button>
+        </div>
+      `;
+
+      container.innerHTML = html;
+
+      container.querySelectorAll(".question-block").forEach((qBlock) => {
+        const qIdx = Number(qBlock.getAttribute("data-q-index"));
+        const qData = chap.qcm[qIdx];
+        const buttonsInBlock = qBlock.querySelectorAll(".answer-btn");
+        const expBox = qBlock.querySelector(".explanation-box");
+
+        buttonsInBlock.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (qBlock.getAttribute("data-answered") === "true") return;
+            qBlock.setAttribute("data-answered", "true");
+
+            const chosenIdx = Number(btn.getAttribute("data-opt-index"));
+            const isCorrect = chosenIdx === qData.correctIndex;
+
+            buttonsInBlock.forEach((b) => {
+              b.disabled = true;
+              const bIdx = Number(b.getAttribute("data-opt-index"));
+              if (bIdx === qData.correctIndex) {
+                b.classList.add("is-correct");
+              } else if (bIdx === chosenIdx && !isCorrect) {
+                b.classList.add("is-wrong");
+              }
+            });
+
+            if (isCorrect) score += 1;
+            answeredCount += 1;
+            expBox.classList.add("visible");
+
+            container.querySelector("#qcm-score-val").textContent = `Score : ${score} / ${total}`;
+            if (answeredCount === total) {
+              markActivityDone(chap.id, "qcm");
+              container.querySelector("#qcm-score-msg").textContent =
+                "QCM terminé et enregistré dans votre progression !";
+            }
+          });
+        });
+      });
+
+      container.querySelector("#qcm-reset-btn").addEventListener("click", () => {
+        renderTabQcm(chap, container);
+      });
+    }
+
+    function renderTabVf(chap, container) {
+      let answeredCount = 0;
+      let score = 0;
+      const total = chap.vraiFaux.length;
+
+      let html = "";
+      chap.vraiFaux.forEach((item, qIdx) => {
+        html += `
+          <div class="question-block" data-vf-index="${qIdx}">
+            <div class="question-text">${escapeHtml(item.statement)}</div>
+            <div class="options-list" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <button type="button" class="answer-btn" data-vf-val="true" style="text-align: center;">Vrai</button>
+              <button type="button" class="answer-btn" data-vf-val="false" style="text-align: center;">Faux</button>
+            </div>
+            <div class="explanation-box">${escapeHtml(item.explanation)}</div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="score-banner" id="vf-score-box">
+          <div class="score-number" id="vf-score-val">Score : 0 / ${total}</div>
+          <div id="vf-score-msg">Répondez aux ${total} affirmations pour valider le Vrai / Faux.</div>
+          <button type="button" class="btn-nav btn-nav-back" id="vf-reset-btn" style="margin-top: 12px; margin-bottom: 0;">Recommencer le Vrai / Faux</button>
+        </div>
+      `;
+
+      container.innerHTML = html;
+
+      container.querySelectorAll(".question-block").forEach((qBlock) => {
+        const qIdx = Number(qBlock.getAttribute("data-vf-index"));
+        const qData = chap.vraiFaux[qIdx];
+        const buttonsInBlock = qBlock.querySelectorAll(".answer-btn");
+        const expBox = qBlock.querySelector(".explanation-box");
+
+        buttonsInBlock.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (qBlock.getAttribute("data-answered") === "true") return;
+            qBlock.setAttribute("data-answered", "true");
+
+            const chosenVal = btn.getAttribute("data-vf-val") === "true";
+            const isCorrect = chosenVal === qData.isTrue;
+
+            buttonsInBlock.forEach((b) => {
+              b.disabled = true;
+              const bVal = b.getAttribute("data-vf-val") === "true";
+              if (bVal === qData.isTrue) {
+                b.classList.add("is-correct");
+              } else if (bVal === chosenVal && !isCorrect) {
+                b.classList.add("is-wrong");
+              }
+            });
+
+            if (isCorrect) score += 1;
+            answeredCount += 1;
+            expBox.classList.add("visible");
+
+            container.querySelector("#vf-score-val").textContent = `Score : ${score} / ${total}`;
+            if (answeredCount === total) {
+              markActivityDone(chap.id, "vf");
+              container.querySelector("#vf-score-msg").textContent =
+                "Vrai / Faux terminé et enregistré dans votre progression !";
+            }
+          });
+        });
+      });
+
+      container.querySelector("#vf-reset-btn").addEventListener("click", () => {
+        renderTabVf(chap, container);
+      });
+    }
+
+    function renderTabFlashcards(chap, container) {
+      const cards = chap.flashcards;
+      const idx = currentState.flashcardIndex;
+      const card = cards[idx];
+      currentState.flashcardSeen.add(idx);
+
+      if (currentState.flashcardSeen.size === cards.length) {
+        markActivityDone(chap.id, "flashcards");
+      }
+
+      const allSeen = currentState.flashcardSeen.size === cards.length;
+
+      container.innerHTML = `
+        <div class="flashcard-counter">
+          Carte ${idx + 1} sur ${cards.length} · ${currentState.flashcardSeen.size}/${cards.length} consultées
+        </div>
+        <div class="flashcard-scene">
+          <div class="flashcard-box ${currentState.flashcardFlipped ? "is-flipped" : ""}" id="flashcard-card" role="button" tabindex="0">
+            <div class="flashcard-side-label">${currentState.flashcardFlipped ? "Définition" : "Notion"}</div>
+            <div class="flashcard-content">${escapeHtml(currentState.flashcardFlipped ? card.definition : card.term)}</div>
+            <div class="flashcard-hint">Touchez la carte pour la retourner</div>
+          </div>
+        </div>
+        <div class="flashcard-controls">
+          <button type="button" class="btn-nav btn-nav-back" id="fc-prev" style="width: 100%; margin-bottom: 0;">← Précédente</button>
+          <button type="button" class="btn-nav" id="fc-next">Suivante →</button>
+        </div>
+        ${
+          allSeen
+            ? `<div class="score-banner" style="margin-top: 14px;"><div class="score-number" style="font-size: 1.1rem;">Toutes les flashcards ont été consultées !</div><div>Activité validée dans votre progression.</div></div>`
+            : ""
+        }
+      `;
+
+      const cardEl = container.querySelector("#flashcard-card");
+      const flipAction = () => {
+        currentState.flashcardFlipped = !currentState.flashcardFlipped;
+        renderTabFlashcards(chap, container);
+      };
+      cardEl.addEventListener("click", flipAction);
+      cardEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          flipAction();
+        }
+      });
+
+      container.querySelector("#fc-prev").addEventListener("click", () => {
+        currentState.flashcardIndex = (idx - 1 + cards.length) % cards.length;
+        currentState.flashcardFlipped = false;
+        renderTabFlashcards(chap, container);
+      });
+
+      container.querySelector("#fc-next").addEventListener("click", () => {
+        currentState.flashcardIndex = (idx + 1) % cards.length;
+        currentState.flashcardFlipped = false;
+        renderTabFlashcards(chap, container);
+      });
+    }
+
+    // =========================================================================
+    // 4. INITIALISATION & ENREGISTREMENT DU SERVICE WORKER
+    // =========================================================================
+    updateGlobalHeader();
+    renderHome();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

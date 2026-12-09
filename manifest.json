@@ -1,0 +1,26 @@
+{
+  "name": "Révisions BAC · MSGN Terminale STMG",
+  "short_name": "Révisions STMG",
+  "description": "Application de révision interactive pour le Baccalauréat STMG (Management, sciences de gestion et numérique).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf8f1",
+  "theme_color": "#0e6b78",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
